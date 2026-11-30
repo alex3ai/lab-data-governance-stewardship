@@ -1,71 +1,64 @@
-# Especificacao de Governanca e Stewardship — DE-17 F1 Fundacao
+# Especificacao de Governanca e Stewardship — DE-17 F2 Catalogo Real v2
 
-> Piloto publico DE-17 Governanca e stewardship (Fase A, proposto). Organizacao FICTICIA, 3 dominios, 12 ativos sinteticos versionados (seed 42 + sha256). Sem PII, sem producao. Licenca MIT, holder Alex.
+> Piloto publico DE-17 Governanca e stewardship (Fase A). Catalogo REAL governado (F2): 3 dominios espelho, 3 ativos reais anonimizados derivados de fatias publicas (NYC TLC 100 linhas, EIA 4 linhas, Census 3 linhas). Owner/steward/consumidores seguem FICTICIOS (exercicio); o que e real sao os ATIVOS governados, sem PII. Licenca MIT, holder Alex.
 
-## 1. Dominios (3)
+## 1. Dominios espelho (3)
 
 | id | nome | owner | steward | descricao |
 |----|------|-------|---------|-----------|
-| dom_operacoes | Operacoes Ficticias | Paula Nogueira | Tiago Mendes | Dominio ficticio de operacoes: pedidos, entregas e SLA logistico. |
-| dom_suprimentos | Suprimentos Ficticios | Camila Freitas | Diego Almeida | Dominio ficticio de suprimentos: fornecedores, contratos e estoque. |
-| dom_vendas | Vendas Ficticias | Marina Duarte | Rafael Teixeira | Dominio ficticio de vendas: funil, pedidos e metas por canal. |
+| dom_demografia | Demografia | Camila Freitas | Diego Almeida | Dominio espelho de demografia: populacao e renda mediana por condado, agregado Census anonimizado sem PII. |
+| dom_energia | Energia Eletrica | Paula Nogueira | Tiago Mendes | Dominio espelho de energia eletrica: geracao mensal EIA por combustivel, agregado publico sem PII. |
+| dom_mobilidade | Mobilidade Urbana | Marina Duarte | Rafael Teixeira | Dominio espelho de mobilidade urbana: viagens de taxi amarelo NYC TLC, fatia anonimizada sem PII. |
 
-Todos os nomes de pessoas e equipes sao ficticios. Fonte geradora: `scripts/gerar_fixtures.py` (seed 42), saida em `fixtures/dominios.json` (versao `1.0.0-f1`, data-referencia `2026-11-30`).
+Todos os nomes de pessoas e equipes sao ficticios. Fonte geradora: `scripts/gerar_catalogo_real.py` (via `scripts/gerar_fixtures.py`), que LE `fixtures_reais_governados/` e deriva contagens/completude/hashes; saida em `fixtures/dominios.json` (versao `2.0.0-f2`, data-referencia `2026-11-30`).
 
-## 2. Ativos (12)
+## 2. Ativos reais governados (3)
 
-4 ativos por dominio, todos versionados `1.0.0-f1`.
+1 ativo por dominio, todos versionados `2.0.0-f2`, classificacao `publica` (dado publico anonimizado), retencao valida, qualidade = completude medida da fatia.
 
-| id | nome | dominio | classificacao | qualidade | retencao_ate |
-|----|------|---------|---------------|-----------|--------------|
-| atv_01 | funil_conversao_mensal | dom_vendas | publica | 0.756 | 2027-06-30 |
-| atv_02 | pedidos_por_canal_2024 | dom_vendas | confidencial | 0.806 | 2027-12-31 |
-| atv_03 | metas_trimestrais_vendas | dom_vendas | confidencial | 0.919 | 2028-06-30 |
-| atv_04 | devolucoes_por_motivo | dom_vendas | confidencial | 0.886 | 2028-12-31 |
-| atv_05 | pedidos_entrega_sla | dom_operacoes | publica | 0.757 | 2027-06-30 |
-| atv_06 | roteiros_distribuicao | dom_operacoes | restrita | 0.804 | 2027-12-31 |
-| atv_07 | incidentes_operacionais | dom_operacoes | restrita | 0.879 | 2028-06-30 |
-| atv_08 | capacidade_armazens | dom_operacoes | restrita | 0.801 | 2028-12-31 |
-| atv_09 | cadastro_fornecedores | dom_suprimentos | restrita | 0.936 | 2027-06-30 |
-| atv_10 | contratos_fornecimento | dom_suprimentos | interna | 0.925 | 2027-12-31 |
-| atv_11 | estoque_materiais | dom_suprimentos | confidencial | 0.911 | 2028-06-30 |
-| atv_12 | avaliacao_fornecedores | dom_suprimentos | interna | 0.814 | 2028-12-31 |
+| id | nome | dominio | linhas_fonte | classificacao | qualidade | retencao_ate | fonte |
+|----|------|---------|--------------|---------------|-----------|--------------|-------|
+| atv_nyc_tlc | viagens_taxi_nyc_2024_01 | dom_mobilidade | 100 | publica | 1.0 | 2028-12-31 | fixtures_reais_governados/nyc_tlc_sample.csv |
+| atv_eia_eletricidade | geracao_eletricidade_mensal | dom_energia | 4 | publica | 1.0 | 2028-06-30 | fixtures_reais_governados/eia_sample.json |
+| atv_census_populacao | populacao_renda_condados_ny | dom_demografia | 3 | publica | 1.0 | 2027-12-31 | fixtures_reais_governados/census_sample.json |
 
-Detalhe completo (owner/steward/consumidores) em `fixtures/ativos.json`.
+Detalhe completo (owner/steward/consumidores/fonte/hash) em `fixtures/ativos.json`. Contagens 100/4/3 medidas por leitura dos arquivos reais, nunca digitadas.
 
-## 3. Glossario
+## 3. Proveniencia das fatias reais
+
+| ativo | URL exata | acesso | licenca | sha256 da fatia local |
+|-------|-----------|--------|---------|----------------------|
+| atv_nyc_tlc | https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page ; parquet https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet (espelho AWS ODR registry.opendata.aws) | 2026-11-30 | Dominio publico municipal NYC TLC (dados operacionais anonimizados de corridas; sem PII na fatia) | 03a2f17912c46f4ce55aedaccbd2ed9cd69c789527d79538142cdc84c253ec96 |
+| atv_eia_eletricidade | https://www.eia.gov/electricity/data/browser/ ; bulk Table 1.1 https://www.eia.gov/totalenergy/data/monthly/ (arquivo table_1_01.xlsx, Jan/Fev 2024 COL/NG) | 2026-11-30 | Dominio publico federal 17 U.S.C. §105 (U.S. Energy Information Administration) | 7bcef05a7e5a53b458265ec8654f5a756de129570988e26edb870c8d0297bc27 |
+| atv_census_populacao | https://www.census.gov/programs-surveys/popest.html (popest2023) ; https://www.census.gov/data/datasets/time-series/demo/saipe/model-tables.html (SAIPE2023) ; https://www.census.gov/geographies/reference-files/2024/geo/gazetteer-files.html (gazetteer2024) | 2026-11-30 | Dominio publico federal 17 U.S.C. §105 (U.S. Census Bureau) | 27843f5cdd5481f7a297ef9f1a95938d99bbd8511727d5484ded539059a64f8a |
+
+Fatia local em `fixtures_reais_governados/` (somente leitura pelo gerador). Sintetico F1 preservado em `fixtures_sinteticas_backup/` (hashes `8051bb86…`, `b0a4b4fa…`, `c70c724b…`). Guardrail: sem rede externa no worker alem do gateway LLM; URLs declaradas por conhecimento + hashes medidos localmente; validacao de download fica com o orquestrador no PC.
+
+## 4. Glossario
 
 | termo | definicao |
 |-------|-----------|
-| owner | Responsavel de negocio pelo ativo; aprova acesso e retencao. Todo ativo deve ter exatamente 1 owner nao-nulo. |
-| steward | Responsavel tecnico/operacional pela qualidade e metadados. Todo ativo deve ter exatamente 1 steward nao-nulo. |
-| consumidor | Equipe que le/utiliza o ativo; nao decide governanca. |
-| classificacao | Nivel de sensibilidade: `publica`, `interna`, `restrita`, `confidencial`. Nunca nula. |
-| qualidade_score | Nota 0..1 de qualidade; limiar 0.70. Abaixo disso e `problema_qualidade`. |
-| retencao_ate | Data ISO de expiracao; se `< 2026-11-30` e `retencao_vencida`. |
-| cobertura | Fracao `numerador / denominador` onde denominador = total de ativos. Nunca percentual sem denominador. |
-| excecao | Desvio temporario aprovado ou pendente, com estado rastreavel. |
+| owner | Responsavel de negocio pelo ativo; aprova acesso e retencao. Todo ativo deve ter exatamente 1 owner nao-nulo (ficticio neste exercicio). |
+| steward | Responsavel tecnico/operacional pela qualidade e metadados. Todo ativo deve ter exatamente 1 steward nao-nulo (ficticio neste exercicio). |
+| consumidor | Equipe que le/utiliza o ativo; nao decide governanca (ficticia). |
+| classificacao | Nivel de sensibilidade: `publica`, `interna`, `restrita`, `confidencial`. Nunca nula. Ativos reais F2 sao todos `publica`. |
+| qualidade_score | Nota 0..1 = completude da fatia (celulas preenchidas / total). Limiar 0.70. Abaixo disso e `problema_qualidade`. F2: 1.0 nos 3 ativos. |
+| retencao_ate | Data ISO de expiracao; se `< 2026-11-30` e `retencao_vencida`. F2: todas validas. |
+| cobertura | Fracao `numerador / denominador` onde denominador = total de ativos reais. Nunca percentual sem denominador. |
+| excecao | Desvio temporario aprovado ou pendente, com estado rastreavel. F2: 4 casos adaptados ao real (1 simulado por tipo). |
+| proveniencia | URL + acesso + licenca + sha256 da fatia que originou o ativo. Obrigatoria por POL-REA-01. |
 
-## 4. Matriz owner / steward / consumidor
+## 5. Matriz owner / steward / consumidor (ativos reais)
 
 | ativo | owner | steward | consumidores |
 |-------|-------|---------|--------------|
-| atv_01 funil_conversao_mensal | Marina Duarte | Rafael Teixeira | Equipe Canais Ficticia |
-| atv_02 pedidos_por_canal_2024 | Marina Duarte | Rafael Teixeira | Equipe Planejamento Ficticia |
-| atv_03 metas_trimestrais_vendas | Marina Duarte | Rafael Teixeira | Equipe Financas Ficticia |
-| atv_04 devolucoes_por_motivo | Marina Duarte | Rafael Teixeira | Equipe Suporte Ficticio |
-| atv_05 pedidos_entrega_sla | Paula Nogueira | Tiago Mendes | Equipe Logistica Ficticia |
-| atv_06 roteiros_distribuicao | Paula Nogueira | Tiago Mendes | Equipe Transporte Ficticia |
-| atv_07 incidentes_operacionais | Paula Nogueira | Tiago Mendes | Equipe Qualidade Ficticia |
-| atv_08 capacidade_armazens | Paula Nogueira | Tiago Mendes | Equipe Armazem Ficticio |
-| atv_09 cadastro_fornecedores | Camila Freitas | Diego Almeida | Equipe Compras Ficticia |
-| atv_10 contratos_fornecimento | Camila Freitas | Diego Almeida | Equipe Juridico Ficticio |
-| atv_11 estoque_materiais | Camila Freitas | Diego Almeida | Equipe Estoque Ficticia |
-| atv_12 avaliacao_fornecedores | Camila Freitas | Diego Almeida | Equipe Auditoria Ficticia |
+| atv_nyc_tlc viagens_taxi_nyc_2024_01 | Marina Duarte | Rafael Teixeira | Equipe Mobilidade Ficticia |
+| atv_eia_eletricidade geracao_eletricidade_mensal | Paula Nogueira | Tiago Mendes | Equipe Energia Ficticia |
+| atv_census_populacao populacao_renda_condados_ny | Camila Freitas | Diego Almeida | Equipe Demografia Ficticia |
 
-Regra: 12/12 ativos possuem owner e steward preenchidos (cobertura governanca 12/12).
+Regra: 3/3 ativos possuem owner e steward preenchidos (cobertura governanca 3/3).
 
-## 5. Politica-modelo (decisoes registradas, 100% decidida)
+## 6. Politica-modelo (decisoes registradas, 100% decidida)
 
 | id | tema | decisao | status |
 |----|------|---------|--------|
@@ -77,10 +70,12 @@ Regra: 12/12 ativos possuem owner e steward preenchidos (cobertura governanca 12
 | POL-ACE-02 | acesso | Ativo sem owner/steward cai em `excecao_governanca` e bloqueia novo acesso. | Decidido |
 | POL-RET-01 | retencao | `retencao_ate` obrigatoria ISO; vencida (`< 2026-11-30`) vira `retencao_vencida`. | Decidido |
 | POL-RET-02 | retencao | Revisao anual de retencao por dominio (ver calendario). | Decidido |
+| POL-REA-01 | proveniencia | Todo ativo real registra URL exata + data de acesso + licenca + sha256 da fatia em `fonte_arquivo`/`hash_fonte`; sem proveniencia nao ha `aprovado`. | Decidido |
+| POL-REA-02 | sem-PII | Catalogo real so admite fatias anonimizadas/agregadas sem PII; owner/steward seguem ficticios; qualquer PII detectada abre `excecao_governanca` imediata. | Decidido |
 
-Cobertura da politica: 8/8 decisoes com status Decidido (8/8 = 100%).
+Cobertura da politica: 10/10 decisoes com status Decidido (10/10 = 100%).
 
-## 6. Fluxos e estados esperados
+## 7. Fluxos e estados esperados
 
 Funcao canonica `classificar_estado(ativo, data_ref="2026-11-30")`, prioridade nesta ordem:
 
@@ -90,43 +85,46 @@ Funcao canonica `classificar_estado(ativo, data_ref="2026-11-30")`, prioridade n
 4. senao se `qualidade_score < 0.70` => `problema_qualidade`
 5. senao => `aprovado`
 
-### 6.1 Fluxo aprovacao
+### 7.1 Fluxo aprovacao
 
 `solicitado -> em_revisao -> aprovado | excecao_governanca | excecao_classificacao`
 
-### 6.2 Fluxo excecao
+Os 3 ativos reais estao `aprovado` (3/3).
 
-`excecao_aberta -> em_analise -> aprovada | rejeitada`, com prazo 15 dias. Casos plantados em `fixtures/excecoes_plantadas.json`:
+### 7.2 Fluxo excecao
 
-| excecao | tipo | estado_esperado |
-|---------|------|-----------------|
-| exc_01 | sem-classificacao | excecao_classificacao |
-| exc_02 | sem-owner | excecao_governanca |
-| exc_03 | retencao-vencida | retencao_vencida |
-| exc_04 | problema-qualidade | problema_qualidade |
+`excecao_aberta -> em_analise -> aprovada | rejeitada`, com prazo 15 dias. Casos plantados em `fixtures/excecoes_plantadas.json` (adaptados ao real):
 
-### 6.3 Fluxo problema de qualidade
+| excecao | tipo | estado_esperado | base real |
+|---------|------|-----------------|-----------|
+| exc_01 | sem-classificacao | excecao_classificacao | NYC sem classificacao (simulado) |
+| exc_02 | sem-owner | excecao_governanca | EIA sem owner (simulado) |
+| exc_03 | retencao-vencida | retencao_vencida | Census retencao 2025-06-30 (vencida simulada) |
+| exc_04 | problema-qualidade | problema_qualidade | NYC qualidade 0.42 (baixa simulada) |
 
-`detectado -> triagem -> correcao -> verificado`, limiar 0.70, re-verificacao em 30 dias.
+### 7.3 Fluxo problema de qualidade
 
-## 7. Calendario de revisao
+`detectado -> triagem -> correcao -> verificado`, limiar 0.70, re-verificacao em 30 dias. Qualidade F2 = completude da fatia (100/100 NYC, 4/4 EIA, 3/3 Census => 1.0 nos 3).
+
+## 8. Calendario de revisao
 
 | periodo | atividade | responsavel |
 |---------|-----------|-------------|
-| trimestral (jan/abr/jul/out) | revisar qualidade por dominio | steward de cada dominio |
+| trimestral (jan/abr/jul/out) | revisar qualidade por dominio (recalcular completude das fatias) | steward de cada dominio |
 | semestral (jun/dez) | revisar matriz owner/steward/consumidor | owners + stewards |
-| anual (nov) | revisar retencao e classificacao dos 12 ativos | owners |
+| anual (nov) | revisar retencao e classificacao dos 3 ativos reais + revalidar hashes das fatias | owners |
 | sob demanda | tratar excecao aberta em ate 15 dias | steward + owner |
 
-## 8. Indicadores de cobertura (sempre com denominador)
+## 9. Indicadores de cobertura (sempre com denominador)
 
-| indicador | formula | valor F1 |
+| indicador | formula | valor F2 |
 |-----------|---------|----------|
-| cobertura governanca | ativos com owner+steward / total | 12/12 = 100% |
-| cobertura classificacao | ativos com classificacao / total | 12/12 = 100% |
-| cobertura retencao valida | ativos com retencao_ate >= 2026-11-30 / total | 12/12 = 100% |
-| cobertura qualidade | ativos com score >= 0.70 / total | 12/12 = 100% |
-| cobertura por dominio | ativos cobertos no dominio / total do dominio | 4/4 por dominio = 100% |
-| decisoes de politica | decisoes Decidido / total | 8/8 = 100% |
+| cobertura governanca | ativos com owner+steward / total | 3/3 = 100% |
+| cobertura classificacao | ativos com classificacao / total | 3/3 = 100% |
+| cobertura retencao valida | ativos com retencao_ate >= 2026-11-30 / total | 3/3 = 100% |
+| cobertura qualidade | ativos com score >= 0.70 / total | 3/3 = 100% |
+| cobertura por dominio | ativos cobertos no dominio / total do dominio | 1/1 por dominio = 100% |
+| decisoes de politica | decisoes Decidido / total | 10/10 = 100% |
+| linhas governadas | NYC 100 + EIA 4 + Census 3 = 107 linhas em 3 ativos | 107/107 |
 
-Medicao executada por `painel/gerar_painel.py` (le `fixtures/ativos.json`, nunca numero digitado).
+Medicao executada por `painel/gerar_painel.py` (le `fixtures/ativos.json`, nunca numero digitado); visuais em `painel/dashboard.html` via `painel/gerar_dashboard.py`.

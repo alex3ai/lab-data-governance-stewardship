@@ -1,7 +1,9 @@
 flowchart LR
-    FIX[Fixtures sinteticos seed 42] --> SPEC[Spec de governanca]
+    REAL[Fontes reais TLC EIA Census] --> GERADOR[Gerador deriva catalogo real]
+    GERADOR --> SPEC[Spec de governanca v2]
     SPEC --> TESTS[Bateria de testes stdlib]
-    FIX --> PAINEL[Medicao de cobertura por dominio]
-    PAINEL --> RESUMO[Resumo gerado por codigo]
+    GERADOR --> PAINEL[Medicao de cobertura por dominio]
+    PAINEL --> DASH[Dashboard HTML com SVG]
+    DASH --> RESUMO[Resumo gerado por codigo]
     TESTS --> SOURCES[SOURCES com hashes]
     SOURCES --> README[README quinze secoes]

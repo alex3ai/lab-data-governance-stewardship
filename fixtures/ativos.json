@@ -2,177 +2,84 @@
   "ativos": [
     {
       "classificacao": "publica",
-      "consumidores": [
-        "Equipe Canais Ficticia"
+      "colunas_fonte": [
+        "geoid",
+        "median_household_income",
+        "name",
+        "particao",
+        "population"
       ],
-      "dominio_id": "dom_vendas",
-      "id": "atv_01",
-      "nome": "funil_conversao_mensal",
-      "owner": "Marina Duarte",
-      "qualidade_score": 0.756,
-      "retencao_ate": "2027-06-30",
-      "steward": "Rafael Teixeira",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "confidencial",
+      "completude_fonte": 1.0,
       "consumidores": [
-        "Equipe Planejamento Ficticia"
+        "Equipe Demografia Ficticia"
       ],
-      "dominio_id": "dom_vendas",
-      "id": "atv_02",
-      "nome": "pedidos_por_canal_2024",
-      "owner": "Marina Duarte",
-      "qualidade_score": 0.806,
+      "dominio_id": "dom_demografia",
+      "fonte_arquivo": "fixtures_reais_governados/census_sample.json",
+      "hash_fonte": "27843f5cdd5481f7a297ef9f1a95938d99bbd8511727d5484ded539059a64f8a",
+      "id": "atv_census_populacao",
+      "linhas_fonte": 3,
+      "nome": "populacao_renda_condados_ny",
+      "owner": "Camila Freitas",
+      "qualidade_score": 1.0,
       "retencao_ate": "2027-12-31",
-      "steward": "Rafael Teixeira",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "confidencial",
-      "consumidores": [
-        "Equipe Financas Ficticia"
-      ],
-      "dominio_id": "dom_vendas",
-      "id": "atv_03",
-      "nome": "metas_trimestrais_vendas",
-      "owner": "Marina Duarte",
-      "qualidade_score": 0.919,
-      "retencao_ate": "2028-06-30",
-      "steward": "Rafael Teixeira",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "confidencial",
-      "consumidores": [
-        "Equipe Suporte Ficticio"
-      ],
-      "dominio_id": "dom_vendas",
-      "id": "atv_04",
-      "nome": "devolucoes_por_motivo",
-      "owner": "Marina Duarte",
-      "qualidade_score": 0.886,
-      "retencao_ate": "2028-12-31",
-      "steward": "Rafael Teixeira",
-      "versao": "1.0.0-f1"
+      "steward": "Diego Almeida",
+      "versao": "2.0.0-f2"
     },
     {
       "classificacao": "publica",
-      "consumidores": [
-        "Equipe Logistica Ficticia"
+      "colunas_fonte": [
+        "fueltype",
+        "megawatthours",
+        "particao",
+        "period",
+        "respondent"
       ],
-      "dominio_id": "dom_operacoes",
-      "id": "atv_05",
-      "nome": "pedidos_entrega_sla",
-      "owner": "Paula Nogueira",
-      "qualidade_score": 0.757,
-      "retencao_ate": "2027-06-30",
-      "steward": "Tiago Mendes",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "restrita",
+      "completude_fonte": 1.0,
       "consumidores": [
-        "Equipe Transporte Ficticia"
+        "Equipe Energia Ficticia"
       ],
-      "dominio_id": "dom_operacoes",
-      "id": "atv_06",
-      "nome": "roteiros_distribuicao",
+      "dominio_id": "dom_energia",
+      "fonte_arquivo": "fixtures_reais_governados/eia_sample.json",
+      "hash_fonte": "7bcef05a7e5a53b458265ec8654f5a756de129570988e26edb870c8d0297bc27",
+      "id": "atv_eia_eletricidade",
+      "linhas_fonte": 4,
+      "nome": "geracao_eletricidade_mensal",
       "owner": "Paula Nogueira",
-      "qualidade_score": 0.804,
-      "retencao_ate": "2027-12-31",
-      "steward": "Tiago Mendes",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "restrita",
-      "consumidores": [
-        "Equipe Qualidade Ficticia"
-      ],
-      "dominio_id": "dom_operacoes",
-      "id": "atv_07",
-      "nome": "incidentes_operacionais",
-      "owner": "Paula Nogueira",
-      "qualidade_score": 0.879,
+      "qualidade_score": 1.0,
       "retencao_ate": "2028-06-30",
       "steward": "Tiago Mendes",
-      "versao": "1.0.0-f1"
+      "versao": "2.0.0-f2"
     },
     {
-      "classificacao": "restrita",
-      "consumidores": [
-        "Equipe Armazem Ficticio"
+      "classificacao": "publica",
+      "colunas_fonte": [
+        "tpep_pickup_datetime",
+        "tpep_dropoff_datetime",
+        "trip_distance",
+        "fare_amount",
+        "particao"
       ],
-      "dominio_id": "dom_operacoes",
-      "id": "atv_08",
-      "nome": "capacidade_armazens",
-      "owner": "Paula Nogueira",
-      "qualidade_score": 0.801,
+      "completude_fonte": 1.0,
+      "consumidores": [
+        "Equipe Mobilidade Ficticia"
+      ],
+      "dominio_id": "dom_mobilidade",
+      "fonte_arquivo": "fixtures_reais_governados/nyc_tlc_sample.csv",
+      "hash_fonte": "03a2f17912c46f4ce55aedaccbd2ed9cd69c789527d79538142cdc84c253ec96",
+      "id": "atv_nyc_tlc",
+      "linhas_fonte": 100,
+      "nome": "viagens_taxi_nyc_2024_01",
+      "owner": "Marina Duarte",
+      "qualidade_score": 1.0,
       "retencao_ate": "2028-12-31",
-      "steward": "Tiago Mendes",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "restrita",
-      "consumidores": [
-        "Equipe Compras Ficticia"
-      ],
-      "dominio_id": "dom_suprimentos",
-      "id": "atv_09",
-      "nome": "cadastro_fornecedores",
-      "owner": "Camila Freitas",
-      "qualidade_score": 0.936,
-      "retencao_ate": "2027-06-30",
-      "steward": "Diego Almeida",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "interna",
-      "consumidores": [
-        "Equipe Juridico Ficticio"
-      ],
-      "dominio_id": "dom_suprimentos",
-      "id": "atv_10",
-      "nome": "contratos_fornecimento",
-      "owner": "Camila Freitas",
-      "qualidade_score": 0.925,
-      "retencao_ate": "2027-12-31",
-      "steward": "Diego Almeida",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "confidencial",
-      "consumidores": [
-        "Equipe Estoque Ficticia"
-      ],
-      "dominio_id": "dom_suprimentos",
-      "id": "atv_11",
-      "nome": "estoque_materiais",
-      "owner": "Camila Freitas",
-      "qualidade_score": 0.911,
-      "retencao_ate": "2028-06-30",
-      "steward": "Diego Almeida",
-      "versao": "1.0.0-f1"
-    },
-    {
-      "classificacao": "interna",
-      "consumidores": [
-        "Equipe Auditoria Ficticia"
-      ],
-      "dominio_id": "dom_suprimentos",
-      "id": "atv_12",
-      "nome": "avaliacao_fornecedores",
-      "owner": "Camila Freitas",
-      "qualidade_score": 0.814,
-      "retencao_ate": "2028-12-31",
-      "steward": "Diego Almeida",
-      "versao": "1.0.0-f1"
+      "steward": "Rafael Teixeira",
+      "versao": "2.0.0-f2"
     }
   ],
   "meta": {
-    "aviso": "Dados 100% sinteticos e ficticios, sem PII, sem producao.",
+    "aviso": "Ativos reais governados (datasets publicos anonimizados, sem PII); owner/steward/consumidores seguem FICTICIOS (exercicio).",
     "data_referencia": "2026-11-30",
-    "seed": 42,
-    "versao": "1.0.0-f1"
+    "derivacao": "Derivado por leitura de fixtures_reais_governados/ (contagens/completude/hashes medidos, nunca digitados).",
+    "versao": "2.0.0-f2"
   }
 }

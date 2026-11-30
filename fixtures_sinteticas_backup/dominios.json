@@ -1,0 +1,31 @@
+{
+  "dominios": [
+    {
+      "descricao": "Dominio ficticio de operacoes: pedidos, entregas e SLA logistico.",
+      "id": "dom_operacoes",
+      "nome": "Operacoes Ficticias",
+      "owner": "Paula Nogueira",
+      "steward": "Tiago Mendes"
+    },
+    {
+      "descricao": "Dominio ficticio de suprimentos: fornecedores, contratos e estoque.",
+      "id": "dom_suprimentos",
+      "nome": "Suprimentos Ficticios",
+      "owner": "Camila Freitas",
+      "steward": "Diego Almeida"
+    },
+    {
+      "descricao": "Dominio ficticio de vendas: funil, pedidos e metas por canal.",
+      "id": "dom_vendas",
+      "nome": "Vendas Ficticias",
+      "owner": "Marina Duarte",
+      "steward": "Rafael Teixeira"
+    }
+  ],
+  "meta": {
+    "aviso": "Dados 100% sinteticos e ficticios, sem PII, sem producao.",
+    "data_referencia": "2026-11-30",
+    "seed": 42,
+    "versao": "1.0.0-f1"
+  }
+}

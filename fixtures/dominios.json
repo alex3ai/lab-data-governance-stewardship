@@ -1,31 +1,31 @@
 {
   "dominios": [
     {
-      "descricao": "Dominio ficticio de operacoes: pedidos, entregas e SLA logistico.",
-      "id": "dom_operacoes",
-      "nome": "Operacoes Ficticias",
-      "owner": "Paula Nogueira",
-      "steward": "Tiago Mendes"
-    },
-    {
-      "descricao": "Dominio ficticio de suprimentos: fornecedores, contratos e estoque.",
-      "id": "dom_suprimentos",
-      "nome": "Suprimentos Ficticios",
+      "descricao": "Dominio espelho de demografia: populacao e renda mediana por condado, agregado Census anonimizado sem PII.",
+      "id": "dom_demografia",
+      "nome": "Demografia",
       "owner": "Camila Freitas",
       "steward": "Diego Almeida"
     },
     {
-      "descricao": "Dominio ficticio de vendas: funil, pedidos e metas por canal.",
-      "id": "dom_vendas",
-      "nome": "Vendas Ficticias",
+      "descricao": "Dominio espelho de energia eletrica: geracao mensal EIA por combustivel, agregado publico sem PII.",
+      "id": "dom_energia",
+      "nome": "Energia Eletrica",
+      "owner": "Paula Nogueira",
+      "steward": "Tiago Mendes"
+    },
+    {
+      "descricao": "Dominio espelho de mobilidade urbana: viagens de taxi amarelo NYC TLC, fatia anonimizada sem PII.",
+      "id": "dom_mobilidade",
+      "nome": "Mobilidade Urbana",
       "owner": "Marina Duarte",
       "steward": "Rafael Teixeira"
     }
   ],
   "meta": {
-    "aviso": "Dados 100% sinteticos e ficticios, sem PII, sem producao.",
+    "aviso": "Ativos reais governados (datasets publicos anonimizados, sem PII); owner/steward/consumidores seguem FICTICIOS (exercicio).",
     "data_referencia": "2026-11-30",
-    "seed": 42,
-    "versao": "1.0.0-f1"
+    "derivacao": "Derivado por leitura de fixtures_reais_governados/ (contagens/completude/hashes medidos, nunca digitados).",
+    "versao": "2.0.0-f2"
   }
 }
