@@ -1,0 +1,7 @@
+flowchart LR
+    FIX[Fixtures sinteticos seed 42] --> SPEC[Spec de governanca]
+    SPEC --> TESTS[Bateria de testes stdlib]
+    FIX --> PAINEL[Medicao de cobertura por dominio]
+    PAINEL --> RESUMO[Resumo gerado por codigo]
+    TESTS --> SOURCES[SOURCES com hashes]
+    SOURCES --> README[README quinze secoes]

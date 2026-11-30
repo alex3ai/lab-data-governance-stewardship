@@ -1,0 +1,86 @@
+{
+  "excecoes": [
+    {
+      "ativo": {
+        "classificacao": null,
+        "consumidores": [
+          "Equipe Canais Ficticia"
+        ],
+        "dominio_id": "dom_vendas",
+        "id": "atv_exc_01",
+        "nome": "ativo_sem_classificacao",
+        "owner": "Marina Duarte",
+        "qualidade_score": 0.85,
+        "retencao_ate": "2027-12-31",
+        "steward": "Rafael Teixeira"
+      },
+      "descricao": "Ativo ficticio sem classificacao deve ir para excecao_classificacao.",
+      "estado_esperado": "excecao_classificacao",
+      "id": "exc_01",
+      "tipo": "sem-classificacao"
+    },
+    {
+      "ativo": {
+        "classificacao": "interna",
+        "consumidores": [
+          "Equipe Logistica Ficticia"
+        ],
+        "dominio_id": "dom_operacoes",
+        "id": "atv_exc_02",
+        "nome": "ativo_sem_owner",
+        "owner": null,
+        "qualidade_score": 0.88,
+        "retencao_ate": "2027-12-31",
+        "steward": "Tiago Mendes"
+      },
+      "descricao": "Ativo ficticio sem owner deve ir para excecao_governanca.",
+      "estado_esperado": "excecao_governanca",
+      "id": "exc_02",
+      "tipo": "sem-owner"
+    },
+    {
+      "ativo": {
+        "classificacao": "restrita",
+        "consumidores": [
+          "Equipe Compras Ficticia"
+        ],
+        "dominio_id": "dom_suprimentos",
+        "id": "atv_exc_03",
+        "nome": "ativo_retencao_vencida",
+        "owner": "Camila Freitas",
+        "qualidade_score": 0.9,
+        "retencao_ate": "2025-06-30",
+        "steward": "Diego Almeida"
+      },
+      "descricao": "Ativo ficticio com retencao vencida deve ir para retencao_vencida.",
+      "estado_esperado": "retencao_vencida",
+      "id": "exc_03",
+      "tipo": "retencao-vencida"
+    },
+    {
+      "ativo": {
+        "classificacao": "interna",
+        "consumidores": [
+          "Equipe Canais Ficticia"
+        ],
+        "dominio_id": "dom_vendas",
+        "id": "atv_exc_04",
+        "nome": "ativo_qualidade_baixa",
+        "owner": "Marina Duarte",
+        "qualidade_score": 0.42,
+        "retencao_ate": "2027-12-31",
+        "steward": "Rafael Teixeira"
+      },
+      "descricao": "Ativo ficticio com qualidade baixa deve ir para problema_qualidade.",
+      "estado_esperado": "problema_qualidade",
+      "id": "exc_04",
+      "tipo": "problema-qualidade"
+    }
+  ],
+  "meta": {
+    "aviso": "Dados 100% sinteticos e ficticios, sem PII, sem producao.",
+    "data_referencia": "2026-11-30",
+    "seed": 42,
+    "versao": "1.0.0-f1"
+  }
+}
