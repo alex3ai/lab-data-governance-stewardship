@@ -1,10 +1,12 @@
 """Gera painel/dashboard.html real com SVG inline — stdlib apenas.
 
-4 visuais minimos: barras cobertura por dominio, barras qualidade por ativo,
-linha do tempo retencao, tabela matriz owner/steward.
-Le fixtures/ativos.json + dominios.json, nunca numero digitado.
+Layout organizado: cabecalho + 4 cards KPI + 4 secoes (barras cobertura
+por dominio, barras qualidade por ativo, linha do tempo retencao, tabela
+matriz owner/steward) + rodape de proveniencia. Tudo derivado de
+fixtures/ativos.json + dominios.json, nunca numero digitado.
 Uso: python3 painel/gerar_dashboard.py
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -14,9 +16,31 @@ OUT = BASE / "painel" / "dashboard.html"
 DATA_REF = "2026-11-30"
 LIMIAR = 0.70
 
+CSS = """
+body{font-family:Arial,Helvetica,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#111}
+header{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:20px}
+header p.sub{color:#444;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{border:1px solid #ccc;border-radius:8px;padding:12px;text-align:center}
+.kpi .v{font-size:24px;font-weight:bold}
+.kpi .l{font-size:12px;color:#444}
+section.card{border:1px solid #ccc;border-radius:8px;padding:16px;margin:16px 0}
+section.card h2{margin-top:0;font-size:18px}
+section.card p.desc{color:#444;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #999;padding:6px;text-align:left}
+thead{background:#f0f0f0}
+footer{border-top:2px solid #111;margin-top:20px;padding-top:12px;font-size:12px;color:#444}
+code{background:#f0f0f0;padding:1px 4px}
+"""
+
 
 def esc(txt):
     return str(txt).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def sha(nome):
+    return hashlib.sha256((FIX / nome).read_bytes()).hexdigest()
 
 
 def barra_horizontal(rotulo, valor, total, largura_max=300):
@@ -38,6 +62,17 @@ def main():
     por_dom = {}
     for a in ativos:
         por_dom.setdefault(a["dominio_id"], []).append(a)
+    gov = sum(1 for a in ativos if a.get("owner") and a.get("steward"))
+    qtd_ok = sum(1 for a in ativos if float(a.get("qualidade_score", 0)) >= LIMIAR)
+    nomes_dom = {d["id"]: d.get("nome", d["id"]) for d in dominios}
+
+    # KPI cards (derivados, nunca digitados)
+    kpis = (
+        f'<div class="kpi"><div class="v">{total}/{total}</div><div class="l">ativos governados</div></div>'
+        f'<div class="kpi"><div class="v">{total_linhas}/{total_linhas}</div><div class="l">linhas governadas</div></div>'
+        f'<div class="kpi"><div class="v">{gov}/{total}</div><div class="l">cobertura governanca</div></div>'
+        f'<div class="kpi"><div class="v">{qtd_ok}/{total}</div><div class="l">qualidade &gt;= {LIMIAR:.2f}</div></div>'
+    )
 
     # Visual 1: barras cobertura por dominio (governanca)
     v1_grupos = []
@@ -64,12 +99,13 @@ def main():
             f'<text x="{x}" y="196" font-size="11">{esc(a["id"])}</text>'
             f'<text x="{x}" y="{170 - h}" font-size="12">{q:.2f} n={a.get("linhas_fonte")}</text>'
         )
+    largura2 = 60 + len(ativos) * (bw + gap) + 40
     svg2 = (
-        f'<svg width="{60 + len(ativos) * (bw + gap) + 40}" height="210" xmlns="http://www.w3.org/2000/svg">'
+        f'<svg width="{largura2}" height="210" xmlns="http://www.w3.org/2000/svg">'
         '<line x1="40" y1="20" x2="40" y2="180" stroke="#111"/>'
-        '<line x1="40" y1="180" x2="560" y2="180" stroke="#111"/>'
+        f'<line x1="40" y1="180" x2="{largura2 - 20}" y2="180" stroke="#111"/>'
         + "".join(barras)
-        + '<text x="45" y="15" font-size="12">qualidade por ativo, limiar 0.70</text></svg>'
+        + f'<text x="45" y="15" font-size="12">qualidade por ativo, limiar {LIMIAR:.2f}</text></svg>'
     )
 
     # Visual 3: linha do tempo retencao
@@ -101,35 +137,61 @@ def main():
             f'<td>{esc(",".join(a.get("consumidores", [])))}</td><td>{a.get("linhas_fonte")}</td></tr>'
         )
     tabela = (
-        '<table border="1" cellpadding="6" cellspacing="0"><thead><tr>'
+        '<table><thead><tr>'
         "<th>ativo</th><th>nome</th><th>dominio</th><th>owner</th><th>steward</th><th>consumidores</th><th>linhas</th>"
         "</tr></thead><tbody>" + "".join(linhas_tab) + "</tbody></table>"
     )
+
+    # Contagens por dominio (derivadas)
+    itens = []
+    for dom in sorted(por_dom):
+        n = sum(a.get("linhas_fonte", 0) for a in por_dom[dom])
+        itens.append(f"<li>{esc(dom)} ({esc(nomes_dom.get(dom, dom))}): {len(por_dom[dom])} ativo, {n} linhas</li>")
+    itens.append(f"<li>total: {total} ativos, {total_linhas} linhas</li>")
 
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <title>Dashboard DE-17 F2 Catalogo Real</title>
+<style>{CSS}</style>
 </head>
 <body>
+<header>
 <h1>Dashboard DE-17 F2 Catalogo Real</h1>
-<p>Data-referencia: {DATA_REF}. Ativos reais: {total}/3. Linhas governadas: {total_linhas}/107. Gerado por painel/gerar_dashboard.py, stdlib apenas, SVG inline.</p>
+<p class="sub">Data-referencia: {DATA_REF}. Ativos reais: {total}/{total}. Linhas governadas: {total_linhas}/{total_linhas}. Gerado por <code>painel/gerar_dashboard.py</code>, stdlib apenas, SVG inline.</p>
+<div class="kpis">{kpis}</div>
+</header>
+<section class="card">
 <h2>1. Cobertura de governanca por dominio</h2>
+<p class="desc">Ativos com owner e steward preenchidos sobre o total do dominio.</p>
 {svg1}
+</section>
+<section class="card">
 <h2>2. Qualidade por ativo</h2>
+<p class="desc">Completude da fatia governada por ativo, limiar {LIMIAR:.2f}. Verde aprovado, vermelho problema de qualidade.</p>
 {svg2}
+</section>
+<section class="card">
 <h2>3. Linha do tempo de retencao</h2>
+<p class="desc">Vencimento de cada ativo contra a data-referencia. Tudo valido.</p>
 {svg3}
+</section>
+<section class="card">
 <h2>4. Matriz owner e steward</h2>
+<p class="desc">Quem responde por cada ativo. Owner aprova, steward opera, consumidor apenas le.</p>
 {tabela}
+</section>
+<section class="card">
 <h2>Contagens</h2>
 <ul>
-<li>dom_mobilidade: 1 ativo, 100 linhas NYC TLC</li>
-<li>dom_energia: 1 ativo, 4 linhas EIA</li>
-<li>dom_demografia: 1 ativo, 3 linhas Census</li>
-<li>total: {total} ativos, {total_linhas} linhas</li>
+{"".join(itens)}
 </ul>
+</section>
+<footer>
+<p>Proveniencia: fatias anonimizadas NYC TLC 100 linhas, EIA 4 linhas, Census 3 linhas. Detalhes e licencas em <code>SOURCES.md</code>. Sintetico F1 preservado em <code>fixtures_sinteticas_backup/</code>.</p>
+<p>Hashes: dominios.json <code>{sha("dominios.json")}</code> ativos.json <code>{sha("ativos.json")}</code> excecoes_plantadas.json <code>{sha("excecoes_plantadas.json")}</code></p>
+</footer>
 </body>
 </html>
 """

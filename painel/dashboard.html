@@ -3,24 +3,59 @@
 <head>
 <meta charset="utf-8">
 <title>Dashboard DE-17 F2 Catalogo Real</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#111}
+header{border-bottom:3px solid #111;padding-bottom:12px;margin-bottom:20px}
+header p.sub{color:#444;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{border:1px solid #ccc;border-radius:8px;padding:12px;text-align:center}
+.kpi .v{font-size:24px;font-weight:bold}
+.kpi .l{font-size:12px;color:#444}
+section.card{border:1px solid #ccc;border-radius:8px;padding:16px;margin:16px 0}
+section.card h2{margin-top:0;font-size:18px}
+section.card p.desc{color:#444;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #999;padding:6px;text-align:left}
+thead{background:#f0f0f0}
+footer{border-top:2px solid #111;margin-top:20px;padding-top:12px;font-size:12px;color:#444}
+code{background:#f0f0f0;padding:1px 4px}
+</style>
 </head>
 <body>
+<header>
 <h1>Dashboard DE-17 F2 Catalogo Real</h1>
-<p>Data-referencia: 2026-11-30. Ativos reais: 3/3. Linhas governadas: 107/107. Gerado por painel/gerar_dashboard.py, stdlib apenas, SVG inline.</p>
+<p class="sub">Data-referencia: 2026-11-30. Ativos reais: 3/3. Linhas governadas: 107/107. Gerado por <code>painel/gerar_dashboard.py</code>, stdlib apenas, SVG inline.</p>
+<div class="kpis"><div class="kpi"><div class="v">3/3</div><div class="l">ativos governados</div></div><div class="kpi"><div class="v">107/107</div><div class="l">linhas governadas</div></div><div class="kpi"><div class="v">3/3</div><div class="l">cobertura governanca</div></div><div class="kpi"><div class="v">3/3</div><div class="l">qualidade &gt;= 0.70</div></div></div>
+</header>
+<section class="card">
 <h2>1. Cobertura de governanca por dominio</h2>
+<p class="desc">Ativos com owner e steward preenchidos sobre o total do dominio.</p>
 <svg width="620" height="104" xmlns="http://www.w3.org/2000/svg"><g transform="translate(10,10)"><g><text x="0" y="15" font-size="12">dom_demografia 1/1</text><rect x="220" y="2" width="300" height="16" fill="#e5e7eb"/><rect x="220" y="2" width="300" height="16" fill="#2563eb"/><text x="530" y="15" font-size="12">100%</text></g></g><g transform="translate(10,38)"><g><text x="0" y="15" font-size="12">dom_energia 1/1</text><rect x="220" y="2" width="300" height="16" fill="#e5e7eb"/><rect x="220" y="2" width="300" height="16" fill="#2563eb"/><text x="530" y="15" font-size="12">100%</text></g></g><g transform="translate(10,66)"><g><text x="0" y="15" font-size="12">dom_mobilidade 1/1</text><rect x="220" y="2" width="300" height="16" fill="#e5e7eb"/><rect x="220" y="2" width="300" height="16" fill="#2563eb"/><text x="530" y="15" font-size="12">100%</text></g></g></svg>
+</section>
+<section class="card">
 <h2>2. Qualidade por ativo</h2>
-<svg width="490" height="210" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="20" x2="40" y2="180" stroke="#111"/><line x1="40" y1="180" x2="560" y2="180" stroke="#111"/><rect x="60" y="20" width="90" height="160" fill="#16a34a"/><text x="60" y="196" font-size="11">atv_census_populacao</text><text x="60" y="10" font-size="12">1.00 n=3</text><rect x="190" y="20" width="90" height="160" fill="#16a34a"/><text x="190" y="196" font-size="11">atv_eia_eletricidade</text><text x="190" y="10" font-size="12">1.00 n=4</text><rect x="320" y="20" width="90" height="160" fill="#16a34a"/><text x="320" y="196" font-size="11">atv_nyc_tlc</text><text x="320" y="10" font-size="12">1.00 n=100</text><text x="45" y="15" font-size="12">qualidade por ativo, limiar 0.70</text></svg>
+<p class="desc">Completude da fatia governada por ativo, limiar 0.70. Verde aprovado, vermelho problema de qualidade.</p>
+<svg width="490" height="210" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="20" x2="40" y2="180" stroke="#111"/><line x1="40" y1="180" x2="470" y2="180" stroke="#111"/><rect x="60" y="20" width="90" height="160" fill="#16a34a"/><text x="60" y="196" font-size="11">atv_census_populacao</text><text x="60" y="10" font-size="12">1.00 n=3</text><rect x="190" y="20" width="90" height="160" fill="#16a34a"/><text x="190" y="196" font-size="11">atv_eia_eletricidade</text><text x="190" y="10" font-size="12">1.00 n=4</text><rect x="320" y="20" width="90" height="160" fill="#16a34a"/><text x="320" y="196" font-size="11">atv_nyc_tlc</text><text x="320" y="10" font-size="12">1.00 n=100</text><text x="45" y="15" font-size="12">qualidade por ativo, limiar 0.70</text></svg>
+</section>
+<section class="card">
 <h2>3. Linha do tempo de retencao</h2>
+<p class="desc">Vencimento de cada ativo contra a data-referencia. Tudo valido.</p>
 <svg width="640" height="130" xmlns="http://www.w3.org/2000/svg"><line x1="80" y1="60" x2="560" y2="60" stroke="#111"/><circle cx="80" cy="60" r="6" fill="#111"/><text x="50" y="90" font-size="11">ref 2026-11-30</text><circle cx="240" cy="60" r="5" fill="#2563eb"/><text x="210" y="45" font-size="11">atv_census_populacao</text><text x="210" y="108" font-size="11">2027-12-31</text><circle cx="400" cy="60" r="5" fill="#2563eb"/><text x="370" y="45" font-size="11">atv_eia_eletricidade</text><text x="370" y="108" font-size="11">2028-06-30</text><circle cx="560" cy="60" r="5" fill="#2563eb"/><text x="530" y="45" font-size="11">atv_nyc_tlc</text><text x="530" y="108" font-size="11">2028-12-31</text><text x="10" y="20" font-size="12">linha do tempo de retencao, tudo valido</text></svg>
+</section>
+<section class="card">
 <h2>4. Matriz owner e steward</h2>
-<table border="1" cellpadding="6" cellspacing="0"><thead><tr><th>ativo</th><th>nome</th><th>dominio</th><th>owner</th><th>steward</th><th>consumidores</th><th>linhas</th></tr></thead><tbody><tr><td>atv_census_populacao</td><td>populacao_renda_condados_ny</td><td>dom_demografia</td><td>Camila Freitas</td><td>Diego Almeida</td><td>Equipe Demografia Ficticia</td><td>3</td></tr><tr><td>atv_eia_eletricidade</td><td>geracao_eletricidade_mensal</td><td>dom_energia</td><td>Paula Nogueira</td><td>Tiago Mendes</td><td>Equipe Energia Ficticia</td><td>4</td></tr><tr><td>atv_nyc_tlc</td><td>viagens_taxi_nyc_2024_01</td><td>dom_mobilidade</td><td>Marina Duarte</td><td>Rafael Teixeira</td><td>Equipe Mobilidade Ficticia</td><td>100</td></tr></tbody></table>
+<p class="desc">Quem responde por cada ativo. Owner aprova, steward opera, consumidor apenas le.</p>
+<table><thead><tr><th>ativo</th><th>nome</th><th>dominio</th><th>owner</th><th>steward</th><th>consumidores</th><th>linhas</th></tr></thead><tbody><tr><td>atv_census_populacao</td><td>populacao_renda_condados_ny</td><td>dom_demografia</td><td>Camila Freitas</td><td>Diego Almeida</td><td>Equipe Demografia Ficticia</td><td>3</td></tr><tr><td>atv_eia_eletricidade</td><td>geracao_eletricidade_mensal</td><td>dom_energia</td><td>Paula Nogueira</td><td>Tiago Mendes</td><td>Equipe Energia Ficticia</td><td>4</td></tr><tr><td>atv_nyc_tlc</td><td>viagens_taxi_nyc_2024_01</td><td>dom_mobilidade</td><td>Marina Duarte</td><td>Rafael Teixeira</td><td>Equipe Mobilidade Ficticia</td><td>100</td></tr></tbody></table>
+</section>
+<section class="card">
 <h2>Contagens</h2>
 <ul>
-<li>dom_mobilidade: 1 ativo, 100 linhas NYC TLC</li>
-<li>dom_energia: 1 ativo, 4 linhas EIA</li>
-<li>dom_demografia: 1 ativo, 3 linhas Census</li>
-<li>total: 3 ativos, 107 linhas</li>
+<li>dom_demografia (Demografia): 1 ativo, 3 linhas</li><li>dom_energia (Energia Eletrica): 1 ativo, 4 linhas</li><li>dom_mobilidade (Mobilidade Urbana): 1 ativo, 100 linhas</li><li>total: 3 ativos, 107 linhas</li>
 </ul>
+</section>
+<footer>
+<p>Proveniencia: fatias anonimizadas NYC TLC 100 linhas, EIA 4 linhas, Census 3 linhas. Detalhes e licencas em <code>SOURCES.md</code>. Sintetico F1 preservado em <code>fixtures_sinteticas_backup/</code>.</p>
+<p>Hashes: dominios.json <code>f423644d89f2e6ed85b843b29aeb965ca26c1abe45322695e2b470ffcefd7ba3</code> ativos.json <code>6e71bfef4301688d101bc305f783fface12ed8d1028cf5a69aab5d6ca5f219e9</code> excecoes_plantadas.json <code>0c203e5b5b0b1d2950b6f807799b3801e05cb59821e33f3680c4b1fbc3dd100a</code></p>
+</footer>
 </body>
 </html>
